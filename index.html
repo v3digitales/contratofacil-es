@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContratoFácil ES — Generador de Contratos Legales en España</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --pearl: #F3F4F6;
+      --indigo: #4F46E5;
+      --green: #16A34A;
+      --text: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .nav {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center; max-width: 1140px; margin: 0 auto;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--indigo); }
+    .pill { background: #EEF2FF; color: var(--indigo); font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .hero-band { background: var(--pearl); border-bottom: 1px solid var(--border); padding: 36px 20px; }
+    .hero-inner {
+      max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
+    }
+    @media (max-width: 820px) { .hero-inner { grid-template-columns: 1fr; } }
+    .hero-inner h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.18; margin-bottom: 10px; }
+    .hero-inner p { color: var(--muted); }
+    .cta-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      box-shadow: 0 6px 20px rgba(17,24,39,0.05);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 0.94rem;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover { background: #4338CA; }
+    .btn-outline { background: #fff; color: var(--indigo); border-color: #C7D2FE; margin-top: 8px; }
+    .builder {
+      max-width: 1140px; margin: 32px auto; padding: 0 20px 64px;
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px;
+    }
+    @media (max-width: 880px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+    .panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; min-width: 0;
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: 11px 0 5px; }
+    input, select {
+      width: 100%; padding: 9px 12px; border: 1px solid #D1D5DB; border-radius: 8px;
+      font-family: inherit; font-size: 0.93rem;
+    }
+    .preview-doc {
+      position: relative;
+      background: #FAFAFA;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 24px;
+      min-height: 460px;
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+    .watermark {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; transform: rotate(-28deg); font-size: 2rem; font-weight: 700;
+      color: rgba(79, 70, 229, 0.13); letter-spacing: 0.08em; text-align: center;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(17,24,39,0.55);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal { background: #fff; border-radius: 14px; max-width: 440px; width: 100%; padding: 26px; border: 1px solid var(--border); }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 24px; border-top: 1px solid var(--border); }
+  </style>
+  <meta name="description" content="ContratoFácil ES — Generador de Contratos Legales en España — Herramienta y portal web optimizado para España." />
+  <link rel="canonical" href="https://contratofacil-es.pages.dev/" />
+  <meta property="og:title" content="ContratoFácil ES — Generador de Contratos Legales en España" />
+  <meta property="og:description" content="ContratoFácil ES — Generador de Contratos Legales en España — Herramienta y portal web optimizado para España." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ContratoFácil ES — Generador de Contratos Legales en España" />
+  <meta name="twitter:description" content="ContratoFácil ES — Generador de Contratos Legales en España — Herramienta y portal web optimizado para España." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ContratoFácil ES — Generador de Contratos Legales en España", "url": "https://contratofacil-es.pages.dev", "description": "ContratoFácil ES — Generador de Contratos Legales en España — Herramienta y portal web optimizado para España.", "inLanguage": "es-ES"}</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">📄 ContratoFácil <span>ES</span></div>
+    <span class="pill">LAU &amp; Código Civil · España</span>
+  </nav>
+
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <h1>Genera contratos legales en España en tiempo real, listos para firmar</h1>
+        <p>Rellena tus datos una sola vez, previsualiza al instante tu contrato de vivienda habitual, habitación o compraventa de vehículo, y descarga el pack limpio sin marca de agua.</p>
+      </div>
+      <div class="cta-box">
+        <h3 style="margin-bottom:6px;">Pack Contratos Sin Marca de Agua</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">Quita la marca de agua y descarga tu contrato rellenado + las 3 plantillas completas (Vivienda LAU, Habitación + Inventario y Vehículo).</p>
+        <a class="btn btn-indigo" href="#" onclick="return false;"  rel="noopener">Próximamente</a>
+        <button class="btn btn-outline" onclick="openModal()">🔑 Ya tengo mi código</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="builder">
+    <section class="panel">
+      <h2 style="margin-bottom:6px;">1. Datos del contrato</h2>
+      <label for="cType">Tipo de contrato</label>
+      <select id="cType" onchange="updatePreview()">
+        <option value="vivienda">Arrendamiento de Vivienda Habitual (LAU)</option>
+        <option value="habitacion">Alquiler de Habitación + Inventario</option>
+        <option value="vehiculo">Compraventa de Vehículo Usado</option>
+      </select>
+      <label for="p1">Arrendador / Vendedor (Nombre completo)</label>
+      <input id="p1" type="text" placeholder="Ej: Carlos García López" oninput="updatePreview()" />
+      <label for="dni1">DNI / NIE Arrendador / Vendedor</label>
+      <input id="dni1" type="text" placeholder="Ej: 12345678A" oninput="updatePreview()" />
+      <label for="p2">Inquilino / Comprador (Nombre completo)</label>
+      <input id="p2" type="text" placeholder="Ej: Laura Martínez Ruiz" oninput="updatePreview()" />
+      <label for="dni2">DNI / NIE Inquilino / Comprador</label>
+      <input id="dni2" type="text" placeholder="Ej: 87654321B" oninput="updatePreview()" />
+      <label for="obj">Dirección del inmueble o Matrícula/Modelo</label>
+      <input id="obj" type="text" placeholder="Ej: C/ Mayor 14, 3º B, Madrid" oninput="updatePreview()" />
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+        <div><label for="price">Renta / Precio (€)</label><input id="price" type="text" value="850" oninput="updatePreview()" /></div>
+        <div><label for="deposit">Fianza (€)</label><input id="deposit" type="text" value="850" oninput="updatePreview()" /></div>
+        <div><label for="dur">Duración</label><input id="dur" type="text" value="1 año" oninput="updatePreview()" /></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2>2. Vista previa en vivo</h2>
+        <span id="statusBadge" style="font-size:0.78rem;font-weight:700;color:var(--indigo);">CON MARCA DE AGUA</span>
+      </div>
+      <div class="preview-doc">
+        <div id="wm" class="watermark">VISTA PREVIA GRATUITA<br>CONTRATOFACIL.ES</div>
+        <div id="previewContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>ContratoFácil ES · Modelos adaptados a la Ley de Arrendamientos Urbanos (LAU) y Código Civil español.</footer>
+
+  <div id="modalBg" class="modal-bg">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">Desbloquear Descarga Sin Marca</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">Introduce tu código de Ko-fi para eliminar la marca de agua y descargar tu contrato rellenado + el pack completo.</p>
+      <input id="codeIn" type="text" placeholder="Ej: CONTRATO2026" style="text-transform:uppercase;margin-bottom:10px;" />
+      <div id="err" style="color:#DC2626;font-size:0.84rem;display:none;margin-bottom:8px;">Código no válido. Revisa tu recibo de Ko-fi.</div>
+      <div id="ok" style="color:var(--green);font-size:0.88rem;display:none;margin-bottom:8px;font-weight:700;">✓ Desbloqueado. Descargando documento limpio...</div>
+      <button class="btn btn-indigo" onclick="unlock()">Validar y Descargar</button>
+      <button class="btn btn-outline" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    function buildContractHtml() {
+      const t = document.getElementById('cType').value;
+      const p1 = document.getElementById('p1').value.trim() || '___________________________';
+      const dni1 = document.getElementById('dni1').value.trim() || '___________';
+      const p2 = document.getElementById('p2').value.trim() || '___________________________';
+      const dni2 = document.getElementById('dni2').value.trim() || '___________';
+      const obj = document.getElementById('obj').value.trim() || '_______________________________________';
+      const price = document.getElementById('price').value.trim() || '_____';
+      const dep = document.getElementById('deposit').value.trim() || '_____';
+      const dur = document.getElementById('dur').value.trim() || '_____';
+
+      const titles = {
+        vivienda: 'CONTRATO DE ARRENDAMIENTO DE VIVIENDA HABITUAL (LAU)',
+        habitacion: 'CONTRATO DE ALQUILER DE HABITACIÓN CON ANEXO DE INVENTARIO',
+        vehiculo: 'CONTRATO DE COMPRAVENTA DE VEHÍCULO USADO ENTRE PARTICULARES'
+      };
+      const role1 = t === 'vehiculo' ? 'EL VENDEDOR' : 'EL ARRENDADOR';
+      const role2 = t === 'vehiculo' ? 'EL COMPRADOR' : 'EL ARRENDATARIO';
+
+      let body = `<h3 style="margin-bottom:10px;">${titles[t]}</h3>
+        <p style="margin-bottom:10px;"><strong>REUNIDOS:</strong> De una parte, D./Dña. <strong>${p1}</strong> (DNI/NIE ${dni1}), en adelante ${role1}. De otra parte, D./Dña. <strong>${p2}</strong> (DNI/NIE ${dni2}), en adelante ${role2}.</p>`;
+
+      if (t === 'vehiculo') {
+        body += `<p style="margin-bottom:8px;"><strong>1. OBJETO:</strong> ${role1} vende a ${role2} el vehículo descrito como: <strong>${obj}</strong>, libre de cargas, embargos y reservas de dominio.</p>
+          <p style="margin-bottom:8px;"><strong>2. PRECIO:</strong> El precio total pactado es de <strong>${price} EUR</strong>.</p>
+          <p style="margin-bottom:8px;"><strong>3. TRANSFERENCIA:</strong> ${role2} se compromete a tramitar el cambio de titularidad en la DGT en un plazo máximo de 15 días.</p>`;
+      } else {
+        body += `<p style="margin-bottom:8px;"><strong>1. OBJETO:</strong> ${role1} cede en arrendamiento a ${role2} el inmueble/espacio sito en: <strong>${obj}</strong>.</p>
+          <p style="margin-bottom:8px;"><strong>2. DURACIÓN:</strong> Se pacta una duración inicial de <strong>${dur}</strong> conforme a la normativa española vigente.</p>
+          <p style="margin-bottom:8px;"><strong>3. RENTA Y FIANZA:</strong> La renta mensual se fija en <strong>${price} EUR</strong>, entregándose en este acto fianza legal de <strong>${dep} EUR</strong>.</p>`;
+      }
+      body += `<p style="margin-top:26px;">Fdo. ${role1}: ___________________ &nbsp;&nbsp;&nbsp; Fdo. ${role2}: ___________________</p>`;
+      return body;
+    }
+
+    function updatePreview() {
+      document.getElementById('previewContent').innerHTML = buildContractHtml();
+    }
+
+    function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
+
+    function unlock() {
+      const code = document.getElementById('codeIn').value.trim().toUpperCase();
+      if (code !== 'CONTRATO2026') {
+        document.getElementById('err').style.display = 'block';
+        document.getElementById('ok').style.display = 'none';
+        return;
+      }
+      document.getElementById('err').style.display = 'none';
+      document.getElementById('ok').style.display = 'block';
+      document.getElementById('wm').style.display = 'none';
+      const badge = document.getElementById('statusBadge');
+      badge.style.color = '#16A34A';
+      badge.textContent = '✓ SIN MARCA DE AGUA';
+
+      const fullDoc = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Contrato Legal España - Limpio</title>
+      <style>body{font-family:Arial,sans-serif;max-width:820px;margin:34px auto;padding:0 24px;color:#111827;line-height:1.6}
+      h2,h3{color:#111827;border-bottom:1px solid #E5E7EB;padding-bottom:6px}.tpl{margin-top:34px;padding-top:24px;border-top:2px dashed #CBD5E1}</style></head>
+      <body>${buildContractHtml()}
+      <div class="tpl"><h2>Anexos y Plantillas Adicionales Incluidas</h2>
+      <p><strong>• Inventario de Habitación:</strong> Cama y colchón (Estado: ____) · Armario/Escritorio (Estado: ____) · Juego de llaves entregado (Portal + Piso + Habitación).</p>
+      <p><strong>• Cláusula de Suministros (LAU):</strong> Los gastos individualizados de agua, luz, gas e internet serán a cargo del arrendatario.</p>
+      <p style="font-size:12px;color:#4B5563;margin-top:20px;">Pulsa Ctrl+P en tu navegador para imprimir o guardar como PDF sin marcas de agua.</p></div>
+<div id="imperio-legal-bar" style="margin:24px auto 12px;padding:12px 16px;max-width:1100px;font-size:12px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,0.2);text-align:center;">
+  <span>Aviso Legal · Política de Privacidad · Uso de Cookies técnicas.</span>
+  <span> En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</span>
+</div>
+</body></html>`;
+      const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Contrato_Legal_Espana_Sin_Marca_2026.html';
+      a.click();
+    }
+
+    updatePreview();
+  </script>
+</body>
+</html>

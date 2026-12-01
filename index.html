@@ -162,7 +162,7 @@
     <div class="modal">
       <h3 style="margin-bottom:8px;">Desbloquear Descarga Sin Marca</h3>
       <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">Introduce tu código de Ko-fi para eliminar la marca de agua y descargar tu contrato rellenado + el pack completo.</p>
-      <input id="codeIn" type="text" placeholder="Ej: CONTRATO2026" style="text-transform:uppercase;margin-bottom:10px;" />
+      <input id="codeIn" type="text" placeholder="Introduce tu código de Ko-fi" style="text-transform:uppercase;margin-bottom:10px;" />
       <div id="err" style="color:#DC2626;font-size:0.84rem;display:none;margin-bottom:8px;">Código no válido. Revisa tu recibo de Ko-fi.</div>
       <div id="ok" style="color:var(--green);font-size:0.88rem;display:none;margin-bottom:8px;font-weight:700;">✓ Desbloqueado. Descargando documento limpio...</div>
       <button class="btn btn-indigo" onclick="unlock()">Validar y Descargar</button>
@@ -213,9 +213,10 @@
     function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
     function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
 
-    function unlock() {
+    async function _v3Sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function unlock() {
       const code = document.getElementById('codeIn').value.trim().toUpperCase();
-      if (code !== 'CONTRATO2026') {
+      if (await _v3Sha256(code) !== '9fd232c0294cf32a6d7d3fcbcd91e9e26d522ca8686cf44273200cf986459eec') {
         document.getElementById('err').style.display = 'block';
         document.getElementById('ok').style.display = 'none';
         return;
